@@ -31,8 +31,8 @@ import { appColors } from '../../theme/colors';
 import { createCheckoutSchema } from './schema';
 import { Theme } from '../../constants';
 import DropdownMenu from '../../components/DropDownMenu';
-import { formatCardNumber, formatExpiryDate } from './utils';
 import { px, pxH } from '../../utils';
+import CreditCardForm from './CreditCardForm';
 
 import { RouteProp, useRoute, useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from '../../constants/types';
@@ -57,7 +57,6 @@ const Checkout = () => {
     uae: [t('dubai'), t('abuDhabi'), t('sharjah'), t('ajman')],
   };
 
-  const [selectedPayment, setSelectedPayment] = useState<string>('cod');
   const [selectedCountry, setSelectedCountry] = useState('egypt');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const items = buyNowProduct ? [buyNowProduct] : cartStore;
@@ -86,7 +85,6 @@ const Checkout = () => {
   const onSubmit = () => {
     const formData = watch();
 
-    // Create order object
     const order = {
       id: Date.now().toString(),
       items,
@@ -111,18 +109,14 @@ const Checkout = () => {
       status: 'completed' as const,
     };
 
-    // Add order to store
     dispatch(addOrder(order));
 
-    // Clear cart only if not buy now
     if (!buyNowProduct) {
       dispatch(clearCart());
     }
 
-    // Show success modal
     setShowSuccessModal(true);
 
-    // Hide modal and navigate after 2 seconds
     setTimeout(() => {
       setShowSuccessModal(false);
       navigation.navigate('homeBottomTabs' as never);
@@ -138,17 +132,14 @@ const Checkout = () => {
     label: string;
     iconName?: string;
   }) => {
-    const isSelected = selectedPayment === value;
+    const isSelected = paymentMethod === value;
     return (
       <Pressable
         style={[
           styles(theme).paymentOption,
           isSelected && styles(theme).paymentOptionSelected,
         ]}
-        onPress={() => {
-          setSelectedPayment(value);
-          setValue('paymentMethod', value as any);
-        }}
+        onPress={() => setValue('paymentMethod', value as any)}
       >
         <View style={styles(theme).paymentOptionLeft}>
           <View
@@ -163,19 +154,15 @@ const Checkout = () => {
             {label}
           </Text>
         </View>
-        {iconName && (
+        {iconName === 'card' && (
           <View style={styles(theme).paymentIcons}>
-            {value === 'card' && (
-              <>
-                <Icon name="visa" size={32} color={theme.primaryText} />
-                <Icon
-                  name="chip"
-                  size={24}
-                  color={theme.primaryText}
-                  style={styles(theme).chipIcon}
-                />
-              </>
-            )}
+            <Icon name="visa" size={32} color={theme.primaryText} />
+            <Icon
+              name="chip"
+              size={24}
+              color={theme.primaryText}
+              style={styles(theme).chipIcon}
+            />
           </View>
         )}
       </Pressable>
@@ -194,7 +181,6 @@ const Checkout = () => {
       }
     >
       <ScrollView contentContainerStyle={styles(theme).container}>
-        {/* Order Summary */}
         <Animated.View
           entering={FadeInDown.delay(100).springify()}
           style={styles(theme).section}
@@ -210,20 +196,29 @@ const Checkout = () => {
             <View style={{ gap: pxH(8), marginBottom: pxH(16) }}>
               {items.map(item => (
                 <View
-                  key={item.id}
+                  key={String(item.id)}
                   style={{
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                   }}
                 >
-                  <Image
-                    source={{ uri: item.imageURL }}
-                    width={40}
-                    height={40}
-                    style={{ borderRadius: px(8) }}
-                  />
-                  <Text>{item.name}</Text>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: px(12),
+                    }}
+                  >
+                    <Image
+                      source={{ uri: item.imageURL }}
+                      width={40}
+                      height={40}
+                      style={{ borderRadius: px(8) }}
+                    />
+                    <Text numberOfLines={1}>{item.name}</Text>
+                  </View>
+                  <Text fontWeight="bold">x{item.quantity || 1}</Text>
                 </View>
               ))}
             </View>
@@ -232,7 +227,7 @@ const Checkout = () => {
               <Price priceSize={14} price={subtotal} />
             </View>
             <View style={styles(theme).summaryRow}>
-              <Text fontSize={14}>{t('shopping')}</Text>
+              <Text fontSize={14}>{t('shipping')}</Text>
               <Price priceSize={14} price={shippingCost} />
             </View>
             <View style={styles(theme).divider} />
@@ -245,7 +240,6 @@ const Checkout = () => {
           </View>
         </Animated.View>
 
-        {/* Contact Information */}
         <Animated.View
           entering={FadeInDown.delay(200).springify()}
           style={styles(theme).section}
@@ -289,7 +283,6 @@ const Checkout = () => {
           />
         </Animated.View>
 
-        {/* Delivery Address */}
         <Animated.View
           entering={FadeInDown.delay(300).springify()}
           style={styles(theme).section}
@@ -402,7 +395,6 @@ const Checkout = () => {
           />
         </Animated.View>
 
-        {/* Payment Method */}
         <Animated.View
           entering={FadeInDown.delay(400).springify()}
           style={styles(theme).section}
@@ -430,81 +422,11 @@ const Checkout = () => {
             )}
           />
 
-          {/* Card Details (shown only if card is selected) */}
           {paymentMethod === 'card' && (
-            <Animated.View
-              entering={FadeInDown.springify()}
-              style={styles(theme).cardDetails}
-            >
-              <Controller
-                control={control}
-                name="cardNumber"
-                render={({ field: { onChange, value } }) => (
-                  <TextInput
-                    placeholder={t('cardNumber')}
-                    value={value}
-                    onValueChange={val => onChange(formatCardNumber(val))}
-                    keyboardType="number-pad"
-                    maxLength={19}
-                    errorMessage={errors.cardNumber?.message}
-                  />
-                )}
-              />
-
-              <View style={styles(theme).row}>
-                <Controller
-                  control={control}
-                  name="expiryDate"
-                  render={({ field: { onChange, value } }) => (
-                    <View style={styles(theme).expiryDateContainer}>
-                      <TextInput
-                        placeholder={t('expiryDate')}
-                        value={value}
-                        onValueChange={text => onChange(formatExpiryDate(text))}
-                        keyboardType="number-pad"
-                        maxLength={5}
-                        errorMessage={errors.expiryDate?.message}
-                      />
-                    </View>
-                  )}
-                />
-
-                <Controller
-                  control={control}
-                  name="cvv"
-                  render={({ field: { onChange, value } }) => (
-                    <View style={styles(theme).cvvContainer}>
-                      <TextInput
-                        placeholder={t('cvv')}
-                        value={value}
-                        onValueChange={onChange}
-                        keyboardType="number-pad"
-                        maxLength={4}
-                        secureTextEntry
-                        errorMessage={errors.cvv?.message}
-                      />
-                    </View>
-                  )}
-                />
-              </View>
-
-              <Controller
-                control={control}
-                name="cardName"
-                render={({ field: { onChange, value } }) => (
-                  <TextInput
-                    placeholder={t('cardholderName')}
-                    value={value}
-                    onValueChange={onChange}
-                    errorMessage={errors.cardName?.message}
-                  />
-                )}
-              />
-            </Animated.View>
+            <CreditCardForm control={control} errors={errors} />
           )}
         </Animated.View>
 
-        {/* Submit Button */}
         <Animated.View
           entering={FadeInDown.delay(500).springify()}
           style={styles(theme).submitSection}
@@ -518,7 +440,6 @@ const Checkout = () => {
         </Animated.View>
       </ScrollView>
 
-      {/* Success Modal */}
       <Modal transparent visible={showSuccessModal} animationType="fade">
         <View style={styles(theme).modalOverlay}>
           <LottieView
@@ -527,6 +448,9 @@ const Checkout = () => {
             loop={false}
             style={styles(theme).lottieAnimation}
           />
+          <Text color="white" fontSize={24} fontWeight="bold">
+            {t('paymentSuccessful')}
+          </Text>
         </View>
       </Modal>
     </MainLayout>
@@ -565,16 +489,6 @@ const styles = (theme: Theme) =>
       height: 1,
       backgroundColor: theme.infoBorder,
       marginVertical: pxH(8),
-    },
-    row: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-    },
-    dropdown: {
-      backgroundColor: theme.textInputBackground,
-      borderRadius: px(12),
-      padding: px(16),
-      marginBottom: pxH(16),
     },
     paymentMethods: {
       gap: pxH(12),
@@ -623,35 +537,19 @@ const styles = (theme: Theme) =>
     chipIcon: {
       marginLeft: px(8),
     },
-    cardDetails: {
-      marginTop: pxH(16),
-      gap: pxH(8),
-    },
-    expiryDateContainer: {
-      flex: 1,
-      marginEnd: px(8),
-    },
-    cvvContainer: {
-      flex: 1,
-    },
     submitSection: {
       marginTop: pxH(32),
       marginBottom: pxH(20),
     },
     modalOverlay: {
       flex: 1,
-      width: '100%',
-      height: '100%',
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      backgroundColor: 'rgba(0, 0, 0, 0.7)',
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: px(20),
-      padding: px(32),
-      gap: pxH(16),
     },
     lottieAnimation: {
-      width: px(500),
-      height: pxH(500),
+      width: px(300),
+      height: pxH(300),
     },
   });
 

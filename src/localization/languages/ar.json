@@ -175,5 +175,6 @@
   "verify": "تحقق",
   "resendCode": "إعادة إرسال الرمز",
   "recentSearches": "عمليات البحث الأخيرة",
-  "clearAll": "مسح الكل"
+  "clearAll": "مسح الكل",
+  "paymentSuccessful": "تمت عملية الدفع بنجاح"
 }

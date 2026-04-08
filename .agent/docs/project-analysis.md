@@ -13,7 +13,7 @@
 | 1   | Authentication | Đăng nhập, đăng ký, quên mật khẩu | 4       | 4          | ███        |
 | 2   | Product Discovery | Home, Search (Upgraded), View All | 3       | 7          | ████       |
 | 3   | Product Details | Chi tiết sản phẩm, đánh giá, tags | 1       | 5          | ██         |
-| 4   | Cart & Checkout | Giỏ hàng, thanh toán, đơn hàng    | 3       | 4          | ████       |
+| 4   | Cart & Checkout | Giỏ hàng, thanh toán (Upgraded)   | 3       | 5          | ████       |
 | 5   | Favourites     | Danh sách yêu thích               | 1       | 1          | ██         |
 | 6   | Profile & Settings | Quản lý thông tin, đổi ngôn ngữ  | 2       | 3          | ██         |
 | 7   | Notifications  | Thông báo đẩy (FCM, Notifee)      | 1       | 0          | ███        |
@@ -25,44 +25,27 @@
 
 ## 🔍 Chi tiết từng Feature
 
-### Feature 1: Authentication & User Profile
+### Feature 4: Cart & Checkout (Upgraded Payment)
 
-**Mô tả:** Quản lý đăng nhập, đăng ký sử dụng AWS Amplify (Cognito). Hỗ trợ xác nhận đăng ký qua OTP và khôi phục mật khẩu.
-**Complexity:** ███
-
-#### 📁 File Map
-
-| Layer         | Files                                                                   |
-| ------------- | ----------------------------------------------------------------------- |
-| 📱 Screens    | `src/screens/Login/Login.tsx`, `src/screens/Signup/Signup.tsx`, `src/screens/ConfirmSignup/ConfirmSignup.tsx`, `src/screens/ForgotPassword/ForgotPassword.tsx`, `src/screens/Profile/Profile.tsx` |
-| 🧩 Components | `src/components/Avatar/`, `src/components/TextInput/`, `src/components/Button/` |
-| 🎬 Actions    | (RTK Slices) `src/store/slices/user.slice.ts`                           |
-| 📦 Reducers   | `src/store/slices/user.slice.ts`                                        |
-| 🛠 Auth       | `src/amplifyconfiguration.json`, `index.js` (init)                       |
-
----
-
-### Feature 2: Product Discovery (Home & Search)
-
-**Mô tả:** Màn hình chính và công cụ tìm kiếm được tối ưu hóa với debouncing, lịch sử tìm kiếm và hiển thị kết quả chi tiết.
+**Mô tả:** Quy trình thanh toán được tái cấu trúc để hỗ trợ quản lý thẻ tín dụng tốt hơn và cải thiện trải nghiệm người dùng thành công.
 **Complexity:** ████
 
 #### 📁 File Map
 
 | Layer         | Files                                                                   |
 | ------------- | ----------------------------------------------------------------------- |
-| 📱 Screens    | `src/screens/Home/Home.tsx`, `src/screens/SearchForProduct/SearchForProduct.tsx`, `src/screens/ViewAllProducts/ViewAllProducts.tsx` |
-| 🧩 Components | `src/components/SearchBar/`, `src/components/Card/`, `src/screens/SearchForProduct/EmptySearchInput.tsx` (Recent Searches) |
-| ⚡ Hooks      | `src/hooks/useDebounce.ts` (Optimized search)                           |
-| 📦 State/Utils| `src/utils/mmkvStorage.ts` (Search history)                             |
-| 🌐 API/Fetch  | `src/hooks/useGetProducts.ts`                                           |
+| 📱 Screens    | `src/screens/Cart/Cart.tsx`, `src/screens/Checkout/Checkout.tsx`, `src/screens/Payment/Payment.tsx` |
+| 🧩 Components | `src/screens/Checkout/CreditCardForm.tsx` (New), `src/components/CartCard/`, `src/components/Counter/`, `src/components/AddToCart/` |
+| 🎬 Actions    | `src/store/slices/cart.slice.ts`, `src/store/slices/orders.slice.ts`    |
+| 📦 State      | Redux Toolkit (Cart, Orders)                                            |
+| ⚙️ Services   | Shipping calculation (local)                                            |
 
-#### 🔄 Data Flow (Upgraded Search)
+#### 🔄 Data Flow
 ```
-User (Type in Search) → SearchForProduct Screen → useDebounce hook (300ms delay)
-→ Filter products from local state/useGetProducts → Update FlatList
-→ User Tap Record → navigate to ProductDetails → save to MMKV search_history
-→ User open Empty Search → read MMKV search_history → render EmptySearchInput with history
+User (Cart) → Checkout Screen → Enter Shipping Info
+→ Select Payment (COD or Card) → If Card, toggle CreditCardForm
+→ User tap Pay → dispatch addOrder → dispatch clearCart → Show Success Lottie Overlay
+→ Navigate back to Home
 ```
 
 ---
