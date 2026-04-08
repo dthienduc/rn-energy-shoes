@@ -161,5 +161,19 @@
   "deleteProfilePictureTitle": "حذف صورة الملف الشخصي",
   "deleteProfilePictureMessage": "هل أنت متأكد أنك تريد حذف صورة ملفك الشخصي؟",
   "welcomeBack": "مرحبًا بعودتك!",
-  "discoverTheLatestSneakers": "اكتشف أحدث الأحذية الرياضية والأحذية التي تناسب ذوقك. تصفح، تسوق، وارتقِ بمظهرك."
+  "discoverTheLatestSneakers": "اكتشف أحدث الأحذية الرياضية والأحذية التي تناسب ذوقك. تصفح، تسوق، وارتقِ بمظهرك.",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "forgotPasswordTitle": "إعادة تعيين كلمة المرور",
+  "forgotPasswordDesc": "أدخل بريدك الإلكتروني للحصول على رمز إعادة التعيين.",
+  "sendCode": "إرسال الرمز",
+  "verificationCode": "رمز التحقق",
+  "enterCode": "أدخل الرمز المكون من 6 أرقام",
+  "newPassword": "كلمة مرور جديدة",
+  "resetPassword": "إعادة تعيين",
+  "confirmSignUpTitle": "تحقق من بريدك الإلكتروني",
+  "confirmSignUpDesc": "لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني. يرجى إدخاله أدناه.",
+  "verify": "تحقق",
+  "resendCode": "إعادة إرسال الرمز",
+  "recentSearches": "عمليات البحث الأخيرة",
+  "clearAll": "مسح الكل"
 }

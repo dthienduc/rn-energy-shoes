@@ -161,5 +161,19 @@
   "deleteProfilePictureTitle": "Image Profile Deletion",
   "deleteProfilePictureMessage": "Are you sure you want to delete your profile picture?",
   "welcomeBack": "Welcome Back!",
-  "discoverTheLatestSneakers": "Discover the latest sneakers and shoes that match your vibe. Browse, shop, and elevate your look."
+  "discoverTheLatestSneakers": "Discover the latest sneakers and shoes that match your vibe. Browse, shop, and elevate your look.",
+  "forgotPassword": "Forgot Password?",
+  "forgotPasswordTitle": "Reset Password",
+  "forgotPasswordDesc": "Enter your email to receive a reset code.",
+  "sendCode": "Send Code",
+  "verificationCode": "Verification Code",
+  "enterCode": "Enter the 6-digit code",
+  "newPassword": "New Password",
+  "resetPassword": "Reset Password",
+  "confirmSignUpTitle": "Verify your email",
+  "confirmSignUpDesc": "We've sent a verification code to your email. Please enter it below.",
+  "verify": "Verify",
+  "resendCode": "Resend Code",
+  "recentSearches": "Recent Searches",
+  "clearAll": "Clear All"
 }
