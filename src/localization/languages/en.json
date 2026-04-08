@@ -175,5 +175,6 @@
   "verify": "Verify",
   "resendCode": "Resend Code",
   "recentSearches": "Recent Searches",
-  "clearAll": "Clear All"
+  "clearAll": "Clear All",
+  "paymentSuccessful": "Payment Successful"
 }
