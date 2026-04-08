@@ -14,9 +14,13 @@ import { loginUser } from '../../store/slices/user.slice';
 import { appColors } from '../../theme/colors';
 import { useTranslation } from 'react-i18next';
 
+import { signUp } from 'aws-amplify/auth';
+import { toast } from '../../utils/common';
+
 const Signup = () => {
   const { theme } = useAppTheme();
   const { t } = useTranslation();
+  const [loading, setLoading] = React.useState(false);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const dispatch = useDispatch();
@@ -33,16 +37,42 @@ const Signup = () => {
   const { name, password, phone, email } = watch();
 
   const handleSubmitRegister = useCallback(async () => {
-    navigation.navigate('login');
-    dispatch(
-      loginUser({
-        name: name ?? email.split('@')[0],
+    setLoading(true);
+    try {
+      const { isSignUpComplete } = await signUp({
+        username: email,
         password,
-        phone,
-        email,
-      }),
-    );
-  }, [dispatch, email, name, navigation, password, phone]);
+        options: {
+          userAttributes: {
+            email,
+            name: name || email.split('@')[0],
+            phone_number: phone || undefined,
+          },
+        },
+      });
+
+      if (isSignUpComplete) {
+        toast(t('signupSuccess'), 'success');
+        dispatch(
+          loginUser({
+            name: name ?? email.split('@')[0],
+            email,
+            phone,
+            isLoggedIn: true,
+          }),
+        );
+        navigation.navigate('homeBottomTabs');
+      } else {
+        toast(t('pleaseConfirmSignup'), 'info');
+        navigation.navigate('confirmSignup', { email });
+      }
+    } catch (error: any) {
+      toast(error.message || t('signupFailed'), 'error');
+      console.error('Error signing up', error);
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch, email, name, navigation, password, phone, t]);
 
   return (
     <MainLayout
@@ -139,6 +169,7 @@ const Signup = () => {
 
           <Button
             isDisabled={!isValid}
+            isLoading={loading}
             title={t('register')}
             alignSelf="stretch"
             size="large"

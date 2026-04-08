@@ -42,4 +42,6 @@ export type RootStackParamList = {
   checkout: {
     buyNowProduct?: ProductDto;
   };
+  confirmSignup: { email: string };
+  forgotPassword: { email?: string };
 };

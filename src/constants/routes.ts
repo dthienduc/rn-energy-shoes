@@ -17,4 +17,6 @@ export enum Routes {
   NOTIFICATIONS = 'notifications',
   EDIT_PROFILE = 'editProfile',
   CHECKOUT = 'checkout',
+  CONFIRM_SIGNUP = 'confirmSignup',
+  FORGOT_PASSWORD = 'forgotPassword',
 }

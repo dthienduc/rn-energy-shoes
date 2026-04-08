@@ -15,10 +15,14 @@ import { RootState } from '../../store/store';
 import { loginUser } from '../../store/slices/user.slice';
 import { useTranslation } from 'react-i18next';
 
+import { signIn } from 'aws-amplify/auth';
+import { toast } from '../../utils/common';
+
 const Login = () => {
   const { theme } = useAppTheme();
   const { t } = useTranslation();
   const user = useSelector((state: RootState) => state.user);
+  const [loading, setLoading] = React.useState(false);
   const dispatch = useDispatch();
 
   const navigation =
@@ -37,16 +41,35 @@ const Login = () => {
     },
   });
 
-  const handleSubmitLogin = useCallback(() => {
-    navigation.navigate('homeBottomTabs');
-    dispatch(
-      loginUser({
-        name: getValues('email').split('@')[0],
-        password: getValues('password'),
-        email: getValues('email'),
-      }),
-    );
-  }, [dispatch, getValues, navigation]);
+  const handleSubmitLogin = useCallback(async () => {
+    const { email, password } = getValues();
+    setLoading(true);
+    try {
+      const { isSignedIn, nextStep } = await signIn({
+        username: email,
+        password,
+      });
+
+      if (isSignedIn) {
+        dispatch(
+          loginUser({
+            name: email.split('@')[0],
+            email: email,
+            isLoggedIn: true,
+          }),
+        );
+        navigation.navigate('homeBottomTabs');
+      } else if (nextStep.signInStep === 'CONFIRM_SIGN_UP') {
+        toast(t('pleaseConfirmSignup'), 'info');
+        navigation.navigate('confirmSignup', { email }); 
+      }
+    } catch (error: any) {
+      toast(error.message || t('loginFailed'), 'error');
+      console.error('Error signing in', error);
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch, getValues, navigation, t]);
 
   return (
     <MainLayout hideBottomTabs statusBarBackgroundColor={appColors.primary}>
@@ -95,11 +118,18 @@ const Login = () => {
 
           <Button
             isDisabled={!isValid}
+            isLoading={loading}
             title={t('login')}
             alignSelf="stretch"
             size="large"
             onPress={handleSubmitLogin}
           />
+
+          <Pressable onPress={() => navigation.navigate('forgotPassword', { email: getValues().email })}>
+            <Text textAlign="right" fontSize={14} color={appColors.primary} style={{ alignSelf: 'flex-end', marginTop: -8, marginBottom: 8 }}>
+              {t('forgotPassword')}
+            </Text>
+          </Pressable>
 
           <Pressable onPress={() => navigation.navigate('signup')}>
             <Text textAlign="center" fontSize={14} color={appColors.primary}>

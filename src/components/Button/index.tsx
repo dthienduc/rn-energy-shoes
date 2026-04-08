@@ -1,6 +1,11 @@
 //it's better to pass the styles to any compoent using useMemo , <Button style={()=>useMemo(()=>memoziedStyles)}
 //with the usage of React.memo(Button)
-import { FlexAlignType, Pressable, ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  FlexAlignType,
+  Pressable,
+  ViewStyle,
+} from 'react-native';
 import React, { useMemo } from 'react';
 import Animated, {
   useSharedValue,
@@ -20,6 +25,7 @@ interface ButtonProps {
   title?: string;
   iconName?: string;
   isDisabled?: boolean;
+  isLoading?: boolean;
   variant?: 'transparent' | 'main' | 'theming';
   style?: ViewStyle;
   alignSelf?: FlexAlignType;
@@ -31,6 +37,7 @@ const Button = ({
   iconName,
   onPress,
   isDisabled,
+  isLoading,
   variant = 'main',
   style,
   alignSelf = 'flex-start',
@@ -64,24 +71,30 @@ const Button = ({
         }}
         onPress={onPress}
         style={[memoizedStyles.container, style]}
-        disabled={isDisabled}
+        disabled={isDisabled || isLoading}
         testID={testID}
       >
-        {title && (
-          <Text
-            fontWeight="semiBold"
-            fontSize={dynamicSize}
-            style={memoizedStyles.text}
-          >
-            {title}
-          </Text>
-        )}
-        {iconName && (
-          <Icon
-            name={iconName}
-            size={moderateScale(dynamicSize)}
-            color={iconVariant}
-          />
+        {isLoading ? (
+          <ActivityIndicator color={iconVariant} />
+        ) : (
+          <>
+            {title && (
+              <Text
+                fontWeight="semiBold"
+                fontSize={dynamicSize}
+                style={memoizedStyles.text}
+              >
+                {title}
+              </Text>
+            )}
+            {iconName && (
+              <Icon
+                name={iconName}
+                size={moderateScale(dynamicSize)}
+                color={iconVariant}
+              />
+            )}
+          </>
         )}
       </Pressable>
     </Animated.View>

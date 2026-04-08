@@ -14,3 +14,5 @@ export { default as Notifications } from './Notifications/Notifications';
 export { default as EditProfile } from './Profile/screens/EditProfile/EditProfile';
 export { default as Intro } from './Intro/Intro';
 export { default as Checkout } from './Checkout/Checkout';
+export { default as ConfirmSignup } from './ConfirmSignup/ConfirmSignup';
+export { default as ForgotPassword } from './ForgotPassword/ForgotPassword';

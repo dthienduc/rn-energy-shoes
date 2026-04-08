@@ -1,0 +1,390 @@
+.
+├── __mocks__/
+│   └── fileMock.js
+├── __tests__/
+│   └── App.test.tsx
+├── .bundle/
+│   └── config
+├── android/
+│   ├── app/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       ├── assets/
+│   │   │       ├── java/
+│   │   │       ├── res/
+│   │   │       └── AndroidManifest.xml
+│   │   ├── debug.keystore
+│   │   ├── google-services.json
+│   │   └── proguard-rules.pro
+│   ├── gradle/
+│   │   └── wrapper/
+│   ├── gradle.properties
+│   ├── gradlew
+│   ├── gradlew.bat
+│   ├── link-assets-manifest.json
+│   └── settings.gradle
+├── ios/
+│   ├── EnergyShoes/
+│   │   ├── Images.xcassets/
+│   │   ├── AppDelegate.swift
+│   │   ├── Info.plist
+│   │   ├── LaunchScreen.storyboard
+│   │   └── PrivacyInfo.xcprivacy
+│   ├── EnergyShoes.xcodeproj/
+│   │   ├── xcshareddata/
+│   │   └── project.pbxproj
+│   ├── EnergyShoes.xcworkspace/
+│   │   └── contents.xcworkspacedata
+│   ├── .xcode.env
+│   ├── GoogleService-Info.plist
+│   ├── link-assets-manifest.json
+│   ├── Podfile
+│   └── Podfile.lock
+├── scripts/
+│   └── generate-tree.js
+├── src/
+│   ├── assets/
+│   │   ├── animations/
+│   │   │   ├── empty_cart_animation.json
+│   │   │   ├── empty_fav_animation.json
+│   │   │   ├── sneaker.json
+│   │   │   └── successful.json
+│   │   ├── app_images/
+│   │   │   ├── boy.png
+│   │   │   ├── egypt.png
+│   │   │   ├── index.ts
+│   │   │   ├── promo_background_1.jpg
+│   │   │   ├── promo_background_2.jpg
+│   │   │   ├── run1.svg
+│   │   │   ├── run2.svg
+│   │   │   └── usa.png
+│   │   ├── fonts/
+│   │   │   ├── appIcons.ttf
+│   │   │   ├── index.ts
+│   │   │   ├── Poppins-Bold.ttf
+│   │   │   ├── Poppins-ExtraBold.ttf
+│   │   │   ├── Poppins-ExtraLight.ttf
+│   │   │   ├── Poppins-Italic.ttf
+│   │   │   ├── Poppins-Light.ttf
+│   │   │   ├── Poppins-Medium.ttf
+│   │   │   ├── Poppins-Regular.ttf
+│   │   │   ├── Poppins-SemiBold.ttf
+│   │   │   └── Poppins-Thin.ttf
+│   │   └── Logos/
+│   │       ├── Adidas.tsx
+│   │       ├── EnergyShoesLogo.tsx
+│   │       ├── index.ts
+│   │       ├── NewBalance.tsx
+│   │       ├── Nike.tsx
+│   │       └── Puma.tsx
+│   ├── components/
+│   │   ├── AddToCart/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── AppBottomSheet/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Avatar/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Button/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Card/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── CartCard/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── ChangePicture/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── ConfirmDeleteSheet/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Counter/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── DropDownMenu/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── FavouriteCard/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Icon/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── IconButton/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Info/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── MainLayout/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── MenuItem/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── NavigationAction/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── NavigationHeader/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── OffersSlider/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Price/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── ReadMoreText/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── SearchBar/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── SectionHeader/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── StarRating/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── Tabs/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Text/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   ├── TextInput/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── styles.ts
+│   │   ├── Toggle/
+│   │   │   ├── __tests__/
+│   │   │   │   └── index.test.tsx
+│   │   │   └── index.tsx
+│   │   └── index.ts
+│   ├── constants/
+│   │   ├── data.ts
+│   │   ├── gutters.ts
+│   │   ├── index.ts
+│   │   ├── layout.ts
+│   │   ├── MMKV_KEYS.ts
+│   │   ├── routes.ts
+│   │   └── types.ts
+│   ├── data/
+│   │   ├── db.json
+│   │   ├── ShoesDataAr.json
+│   │   └── ShoesDataEn.json
+│   ├── hooks/
+│   │   └── useGetProducts.ts
+│   ├── localization/
+│   │   ├── i18next/
+│   │   │   └── index.ts
+│   │   └── languages/
+│   │       ├── ar.json
+│   │       └── en.json
+│   ├── navigation/
+│   │   ├── AuthStack.tsx
+│   │   ├── HomeBottomTabs.tsx
+│   │   ├── index.ts
+│   │   └── MainStack.tsx
+│   ├── notifications/
+│   │   └── index.tsx
+│   ├── screens/
+│   │   ├── Cart/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Cart.test.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── CartFooter/
+│   │   │   │   ├── EmpyCart/
+│   │   │   │   └── index.ts
+│   │   │   ├── Cart.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── Checkout/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Checkout.test.tsx
+│   │   │   ├── Checkout.tsx
+│   │   │   ├── schema.ts
+│   │   │   └── utils.ts
+│   │   ├── Favourite/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Favourite.test.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── EmptyFavourite/
+│   │   │   │   └── index.ts
+│   │   │   ├── Favourite.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── History/
+│   │   │   ├── __tests__/
+│   │   │   │   └── History.test.tsx
+│   │   │   ├── History.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── Home/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Home.test.tsx
+│   │   │   ├── Home.tsx
+│   │   │   ├── NoDataFound.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── Intro/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Intro.test.tsx
+│   │   │   └── Intro.tsx
+│   │   ├── Login/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Login.test.tsx
+│   │   │   ├── Login.tsx
+│   │   │   ├── schema.ts
+│   │   │   └── styles.ts
+│   │   ├── Notifications/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Notifications.test.tsx
+│   │   │   ├── NotificationRow.tsx
+│   │   │   └── Notifications.tsx
+│   │   ├── Payment/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Payment.test.tsx
+│   │   │   ├── Payment.tsx
+│   │   │   └── styles.ts
+│   │   ├── ProductDetails/
+│   │   │   ├── __tests__/
+│   │   │   │   └── ProductDetails.test.tsx
+│   │   │   ├── ProductDetails.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── Profile/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Profile.test.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── LanguageRadioButton/
+│   │   │   │   └── index.ts
+│   │   │   ├── screens/
+│   │   │   │   ├── EditProfile/
+│   │   │   │   ├── Languages/
+│   │   │   │   └── index.ts
+│   │   │   ├── Profile.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── utils.ts
+│   │   ├── SearchForProduct/
+│   │   │   ├── __tests__/
+│   │   │   │   └── SearchForProduct.test.tsx
+│   │   │   ├── EmptySearchInput.tsx
+│   │   │   ├── NoProductsFound.tsx
+│   │   │   └── SearchForProduct.tsx
+│   │   ├── Signup/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Signup.test.tsx
+│   │   │   ├── schema.ts
+│   │   │   ├── Signup.tsx
+│   │   │   └── styles.ts
+│   │   ├── Splash/
+│   │   │   ├── __tests__/
+│   │   │   │   └── Splash.test.tsx
+│   │   │   ├── Splash.tsx
+│   │   │   └── styles.ts
+│   │   ├── ViewAllProducts/
+│   │   │   ├── __tests__/
+│   │   │   │   └── ViewAllProducts.test.tsx
+│   │   │   ├── styles.ts
+│   │   │   └── ViewAllProducts.tsx
+│   │   └── index.ts
+│   ├── store/
+│   │   ├── slices/
+│   │   │   ├── cart.slice.ts
+│   │   │   ├── favourite.slice.ts
+│   │   │   ├── index.ts
+│   │   │   ├── notifications.slice.ts
+│   │   │   ├── orders.slice.ts
+│   │   │   └── user.slice.ts
+│   │   ├── defaultData.ts
+│   │   └── store.ts
+│   ├── theme/
+│   │   ├── colors.ts
+│   │   └── index.tsx
+│   └── utils/
+│       ├── test-utils/
+│       │   ├── index.tsx
+│       │   ├── mockI18next.ts
+│       │   ├── mockNavigation.ts
+│       │   ├── mockStore.ts
+│       │   └── mockTheme.tsx
+│       ├── applyDiscount.ts
+│       ├── changeLanguage.ts
+│       ├── common.ts
+│       ├── index.ts
+│       ├── mmkvStorage.ts
+│       ├── normalize.ts
+│       └── translate.ts
+├── .eslintrc.js
+├── .prettierrc.js
+├── .watchmanconfig
+├── app.json
+├── App.tsx
+├── babel.config.js
+├── declarations.d.ts
+├── Gemfile
+├── Gemfile.lock
+├── index.js
+├── jest.config.js
+├── jest.setup.js
+├── metro.config.js
+├── package-lock.json
+├── package.json
+├── react-native.config.js
+├── README.md
+├── selection.json
+├── sheets.tsx
+├── tsconfig.json
+└── yarn.lock
