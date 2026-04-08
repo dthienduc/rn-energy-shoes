@@ -10,20 +10,21 @@ export const styles = (
   StyleSheet.create({
     container: {
       ...gutters.gapH_12,
-      width: isFullWidth ? '100%' : width * 0.4,
+      width: isFullWidth ? '100%' : width * 0.45,
       backgroundColor: theme.cardBackground,
-      ...gutters.radius_18,
+      ...gutters.radius_24,
       ...layout.overflowHidden,
-      shadowColor: isDarkMode ? 'transparent' : 'rgba(0, 0, 0, 0.25)',
-      shadowOffset: { width: 0, height: 4 }, // iOS shadow direction
-      shadowOpacity: 0.2, // iOS shadow intensity
-      shadowRadius: 6, // iOS shadow blur
-      // elevation: 5, // Android shadow
+      shadowColor: isDarkMode ? '#fff' : '#000',
+      shadowOffset: { width: 0, height: 12 },
+      shadowOpacity: isDarkMode ? 0.08 : 0.12,
+      shadowRadius: 16,
+      elevation: isDarkMode ? 0 : 8,
     },
     imageContainer: {
       ...layout.fullWidth,
-      aspectRatio: 1,
+      aspectRatio: 1.1,
       ...layout.overflowHidden,
+      backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)',
     },
     loveContainer: {
       ...layout.selfEnd,
@@ -34,9 +35,11 @@ export const styles = (
       ...layout.itemsCenter,
       ...gutters.gap_4,
       ...layout.selfEnd,
-      backgroundColor: 'rgba(0,0,0,0.6)',
-      ...gutters.px_12,
-      borderBottomLeftRadius: moderateScale(18),
+      backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.65)',
+      ...gutters.px_10,
+      ...gutters.py_4,
+      borderBottomLeftRadius: moderateScale(20),
+      borderTopRightRadius: 0,
     },
     nameAndDescription: { paddingHorizontal: isFullWidth ? px(16) : px(8) },
     productName: { height: pxH(24) },

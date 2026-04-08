@@ -57,10 +57,20 @@ const OffersSlider = () => {
             ],
             extrapolate: 'clamp',
           });
+          const dotWidth = scrollX.interpolate({
+            inputRange: [
+              widthMobile * (index - 1),
+              widthMobile * index,
+              widthMobile * (index + 1),
+            ],
+            outputRange: [8, 20, 8],
+            extrapolate: 'clamp',
+          });
+
           return (
             <Animated.View
               key={index}
-              style={[styles.dot, {backgroundColor}]}
+              style={[styles.dot, {backgroundColor, width: dotWidth}]}
             />
           );
         })}

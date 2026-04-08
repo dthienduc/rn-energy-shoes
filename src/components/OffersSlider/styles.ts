@@ -21,7 +21,6 @@ export default StyleSheet.create({
   dot: {
     width: 8,
     height: 8,
-    backgroundColor: '#aaa',
-    borderRadius: 50,
+    borderRadius: 4,
   },
 });

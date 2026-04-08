@@ -1,5 +1,5 @@
 //using react.memo with the rendering item of a flatList is good
-import { View, ImageBackground, Pressable } from 'react-native';
+import { View, ImageBackground, Pressable, StyleSheet } from 'react-native';
 import React, { useCallback } from 'react';
 import Animated, {
   useSharedValue,
@@ -7,6 +7,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import { BlurView } from '@react-native-community/blur';
 import { useAppTheme } from '../../theme';
 import styles from './styles';
 import Text from '../Text';
@@ -79,6 +80,12 @@ const Card = ({ product, isShowDetails, testID }: CardProps) => {
               </View>
             ) : (
               <View style={styles(theme).rateContainer}>
+                <BlurView
+                  style={StyleSheet.absoluteFill}
+                  blurType={isDarkMode ? 'dark' : 'light'}
+                  blurAmount={10}
+                  reducedTransparencyFallbackColor="white"
+                />
                 <Icon
                   name="star-fill"
                   size={moderateScale(14)}
@@ -87,7 +94,7 @@ const Card = ({ product, isShowDetails, testID }: CardProps) => {
                 <Text
                   fontWeight="semiBold"
                   fontSize={14}
-                  color={appColors.white}
+                  color={isDarkMode ? appColors.white : appColors.black}
                 >
                   {average_rating.toFixed(1)}
                 </Text>
@@ -117,13 +124,13 @@ const Card = ({ product, isShowDetails, testID }: CardProps) => {
           <View style={styles(theme).priceContainer}>
             <Price
               price={discount ? applyDiscount(price, discount) : price}
-              priceSize={isShowDetails ? 21 : 16}
+              priceSize={isShowDetails ? 22 : 18}
             />
             {discount && (
               <Text
                 style={styles(theme).strikethrough}
                 color={appColors.gray100}
-                fontSize={isShowDetails ? 21 : 16}
+                fontSize={isShowDetails ? 18 : 14}
               >
                 {price}
               </Text>
@@ -133,8 +140,8 @@ const Card = ({ product, isShowDetails, testID }: CardProps) => {
             onPress={handleAddToCart}
             testID={testID}
             iconName="plus-icon-2"
-            backgroundColor={appColors.primary}
-            iconColor={appColors.white}
+            backgroundColor={isDarkMode ? appColors.white : appColors.primary}
+            iconColor={isDarkMode ? appColors.black : appColors.white}
             style={styles(theme).addButton}
             iconSize={isShowDetails ? 'large' : 'medium'}
           />

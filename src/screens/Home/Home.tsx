@@ -59,13 +59,13 @@ const Home = () => {
   const offersOpacity = useSharedValue(0);
   const offersTranslateY = useSharedValue(50);
 
-  const delayBetweenSections = 200;
+  const delayBetweenSections = 120; // Faster stagger for snappier feel
 
   useEffect(() => {
     // Animation config
     const animationConfig = {
-      duration: 700,
-      easing: Easing.out(Easing.cubic),
+      duration: 800,
+      easing: Easing.bezier(0.33, 1, 0.68, 1), // Custom easing for premium feel
     };
 
     // Animate each section with staggered delays
@@ -166,10 +166,16 @@ const Home = () => {
           style={[
             {
               backgroundColor: appColors.primary,
-              paddingBottom: pxH(24),
+              paddingBottom: pxH(28),
               paddingHorizontal: px(24),
-              borderBottomLeftRadius: 18,
-              borderBottomRightRadius: 18,
+              borderBottomLeftRadius: px(30),
+              borderBottomRightRadius: px(30),
+              shadowColor: appColors.primary,
+              shadowOffset: { width: 0, height: 10 },
+              shadowOpacity: 0.3,
+              shadowRadius: 15,
+              elevation: 10,
+              zIndex: 1,
             },
           ]}
         >

@@ -46,7 +46,8 @@ const styles = StyleSheet.create({
     ...layout.itemsCenter,
     ...gutters.gap_8,
     ...layout.overflowHidden,
-    borderRadius: px(25),
+    borderRadius: px(50),
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
   },
   textInput: {
     ...layout.flex_1,

@@ -16,6 +16,9 @@ export const appColors = {
   black300: '#21262E',
   black400: '#252A32',
   yellow: '#FFD700',
+  glassWhite: 'rgba(255, 255, 255, 0.4)',
+  glassBlack: 'rgba(0, 0, 0, 0.4)',
+  oceanBlue: '#0A84FF',
 };
 
 export const colorsLight = {

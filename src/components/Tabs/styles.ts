@@ -7,23 +7,28 @@ export const styles = (theme: Theme, variant?: 'categories' | 'sizes') =>
   StyleSheet.create({
     tabsContainer: {
       flexGrow: variant === 'sizes' ? 1 : 0,
-      gap: px(12),
-      marginBottom: pxH(16),
+      gap: px(16),
+      marginBottom: pxH(24),
       justifyContent: 'space-between',
     },
     tabContainer: {
-      paddingHorizontal: px(10),
-      paddingVertical: variant === 'categories' ? pxH(2) : pxH(10),
-      borderRadius: variant === 'categories' ? px(24) : px(100),
+      paddingHorizontal: px(20),
+      paddingVertical: variant === 'categories' ? pxH(8) : pxH(12),
+      borderRadius: px(30),
+      justifyContent: 'center',
+      alignItems: 'center',
     },
     activeTabContainer: {
       backgroundColor: appColors.primary,
-      borderWidth: px(1),
-      borderColor: appColors.primary,
+      shadowColor: appColors.primary,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.3,
+      shadowRadius: 8,
+      elevation: 6,
     },
     inactiveTabColor: {
-      backgroundColor: theme.backgroundColor,
-      borderWidth: px(1),
+      backgroundColor: theme.cardBackground,
+      borderWidth: 1,
       borderColor: appColors.gray500,
     },
   });
