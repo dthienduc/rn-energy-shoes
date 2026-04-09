@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { useAppTheme } from '../../theme';
 import Icon from '../Icon';
@@ -14,9 +14,11 @@ import { persistor } from '../../store/store';
 import { useDispatch } from 'react-redux';
 import { clearCart } from '../../store/slices/cart.slice';
 import { clearFavourite } from '../../store/slices/favourite.slice';
-import { RootStackParamList } from '../../constants';
+import { RootStackParamList, Routes } from '../../constants';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { logout } from '../../store/slices/user.slice';
+import { deleteUser, signOut } from 'aws-amplify/auth';
+import { toast } from '../../utils/common';
 interface MenuItemProps {
   itemDetails: {
     title: string;
@@ -45,14 +47,51 @@ const MenuItem = ({ itemDetails }: MenuItemProps) => {
   return (
     <Pressable
       onPress={async () => {
-        if (navigateTo) {
-          navigation.navigate(navigateTo as never);
-        }
-        if (navigateTo === t('logout')) {
+        if (title === t('logout')) {
+          try {
+            await signOut();
+          } catch {}
           persistor.purge();
           dispatch(logout());
           dispatch(clearCart());
           dispatch(clearFavourite());
+          if (navigateTo) {
+            navigation.navigate(navigateTo as never);
+          }
+          return;
+        }
+
+        if (title === t('deleteAccount')) {
+          Alert.alert(
+            t('deleteAccountTitle'),
+            t('deleteAccountMessage'),
+            [
+              { text: t('deleteAccountCancel'), style: 'cancel' },
+              {
+                text: t('deleteAccountConfirm'),
+                style: 'destructive',
+                onPress: async () => {
+                  try {
+                    await deleteUser();
+                    toast(t('deleteAccountSuccess'), 'success');
+                    persistor.purge();
+                    dispatch(logout());
+                    dispatch(clearCart());
+                    dispatch(clearFavourite());
+                    navigation.navigate(Routes.AUTH_STACK as never);
+                  } catch (error: any) {
+                    toast(error.message || t('deleteAccountError'), 'error');
+                  }
+                },
+              },
+            ],
+            { cancelable: true },
+          );
+          return;
+        }
+
+        if (navigateTo) {
+          navigation.navigate(navigateTo as never);
         }
       }}
       style={styles(theme, navigateTo).container}
