@@ -27,20 +27,26 @@ Tạo branch → Code → Commit → Review → Tạo PR
    - Agent phải implement chính xác những gì user yêu cầu (ví dụ: thêm screen, component, logic, fix bug…).
    - Sau khi code xong, thông báo những file đã thay đổi và tóm tắt công việc.
 
-3. **Commit**  
+3. **Cập nhật Documentation**  
+   Chuyển sang **Agent Analyst** + **Skill sk8-update-project-analysis**.
+   - Sau khi hoàn thành code ở bước 2, agent phải cập nhật ngay file `.agent/docs/project-analysis.md`.
+   - Đảm bảo các file mới và logic mới được phản ánh đúng trong Feature Map.
+   - Luôn chạy **Skill sk6-project-tree-generator** trước nếu có thêm/xóa file để cập nhật `tree.txt`.
+
+4. **Commit**  
    Chuyển sang **Agent Committer** + **Skill sk3-commit**.
    - Xác nhận đang ở đúng branch hiện tại.
    - Commit theo Conventional Commits.
+   - Đảm bảo bao gồm cả các thay đổi trong docs (`tree.txt`, `project-analysis.md`) vào commit.
    - Đảm bảo code đã sạch lint + format trước khi commit.
 
-4. **Review**  
+5. **Review**  
    Chuyển sang **Agent Reviewer** + **Skill sk4-review**.
    - Kiểm tra lint, format, chất lượng code và pipeline/build thành công.
    - Chỉ khi tất cả OK → trả lời rõ ràng: "**Review done** - Code sạch, pipeline thành công, sẵn sàng tạo PR".
 
-5. **Tạo PR**  
-   Chỉ thực hiện khi đã có "**Review done**", chuyển sang **Agent PR Creator** + **Skill sk5-create-pr** để tạo Pull Request.
-   Sử dụng **Skill sk5-create-pr**.
+6. **Tạo PR**  
+   Chỉ thực hiện khi đã có "**Review done**", chuyển sang **Agent PR Creator** + **Skill sk5-create-pr**.
    - Xác nhận Head branch (branch hiện tại) và Base branch (target, thường là develop hoặc main).
 
 ## Cách sử dụng workflow (rất quan trọng):

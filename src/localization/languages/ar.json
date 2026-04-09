@@ -175,5 +175,12 @@
   "verify": "تحقق",
   "resendCode": "إعادة إرسال الرمز",
   "recentSearches": "عمليات البحث الأخيرة",
-  "clearAll": "مسح الكل"
+  "clearAll": "مسح الكل",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountTitle": "حذف الحساب",
+  "deleteAccountMessage": "هل أنت متأكد أنك تريد حذف حسابك نهائياً؟ هذا الإجراء لا يمكن التراجع عنه وستفقد جميع بياناتك.",
+  "deleteAccountConfirm": "نعم، احذف الحساب",
+  "deleteAccountCancel": "إلغاء",
+  "deleteAccountSuccess": "تم حذف الحساب بنجاح",
+  "deleteAccountError": "فشل في حذف الحساب. يرجى المحاولة مرة أخرى."
 }

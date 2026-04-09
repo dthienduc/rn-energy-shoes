@@ -15,7 +15,7 @@
 | 3   | Product Details | Chi tiết sản phẩm, đánh giá, tags | 1       | 5          | ██         |
 | 4   | Cart & Checkout | Giỏ hàng, thanh toán, đơn hàng    | 3       | 4          | ████       |
 | 5   | Favourites     | Danh sách yêu thích               | 1       | 1          | ██         |
-| 6   | Profile & Settings | Quản lý thông tin, đổi ngôn ngữ  | 2       | 3          | ██         |
+| 6   | Profile & Settings | Quản lý thông tin, đổi ngôn ngữ, xóa tài khoản | 2       | 3          | ██         |
 | 7   | Notifications  | Thông báo đẩy (FCM, Notifee)      | 1       | 0          | ███        |
 | 8   | Intro & Onboarding | Màn hình Splash, Intro slider      | 2       | 1          | █          |
 

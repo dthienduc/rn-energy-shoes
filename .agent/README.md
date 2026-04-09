@@ -55,9 +55,6 @@ Thư mục cấu hình cho Antigravity AI agent, bao gồm agents, skills, workf
 Workflow wk1-development-flow
 ├── ag1 + sk1 (Branch)
 ├── ag2 + sk2 (Code)
-│   ├── check-docs-freshness.sh
-│   ├── sk6 → tree.txt
-│   └── sk7 → project-analysis.md
 ├── ag3 + sk3 (Commit)
 ├── ag4 + sk4 (Review)
 └── ag5 + sk5 (PR)
