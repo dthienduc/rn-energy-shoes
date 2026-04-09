@@ -25,9 +25,26 @@ Khi user yêu cầu một trong các hành động sau:
 2. **Depth**: Hỏi user muốn scan sâu bao nhiêu level nếu project lớn. Mặc định là **4 levels** cho `src/` và **2 levels** cho các folder khác.
 3. **Output path**: Mặc định lưu vào `.agent/docs/tree.txt`. User có thể chỉ định path khác.
 
-### Bước 2: Chạy script tạo tree
+### Bước 2: Tự động nhận diện OS và chạy script tạo tree
 
-Chạy script `generate-tree.sh` có sẵn trong skill folder:
+Agent phải kiểm tra thông tin hệ điều hành trong `<user_information>` để chọn lệnh phù hợp theo thứ tự ưu tiên sau:
+
+#### 1. Mọi hệ điều hành (Khuyên dùng)
+Luôn ưu tiên lệnh **Node.js** vì nó hoạt động nhất quán trên mọi nền tảng (Windows, macOS, Linux) và giữ được đầy đủ các tính năng tùy chỉnh của skill:
+
+```bash
+node .agent/skills/sk6-project-tree-generator/scripts/generate-tree.js [PROJECT_ROOT] [OUTPUT_FILE]
+```
+
+#### 2. Nếu môi trường là Windows (`OS: windows`)
+Nếu lệnh Node.js gặp lỗi, hãy sử dụng lệnh tree native của Windows qua PowerShell:
+
+```powershell
+tree [PROJECT_ROOT] /F /A > [OUTPUT_FILE]
+```
+
+#### 3. Nếu môi trường là Unix (`OS: linux` hoặc `OS: macos`)
+Nếu lệnh Node.js gặp lỗi, hãy sử dụng Bash script:
 
 ```bash
 bash .agent/skills/sk6-project-tree-generator/scripts/generate-tree.sh [PROJECT_ROOT] [OUTPUT_FILE] [OPTIONS]

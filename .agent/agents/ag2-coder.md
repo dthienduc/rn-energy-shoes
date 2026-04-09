@@ -11,20 +11,7 @@ Quy tắc bắt buộc:
 
 ### Hiểu project trước khi code
 
-- **Bước 1: Kiểm tra freshness** — Chạy script kiểm tra docs có bị outdated không:
-
-  ```bash
-  bash .agent/scripts/check-docs-freshness.sh [PROJECT_ROOT]
-  ```
-
-  - Nếu kết quả là **FRESH** → chuyển sang Bước 3.
-  - Nếu kết quả là **OUTDATED** hoặc **MISSING** → chạy Bước 2.
-
-- **Bước 2: Regenerate docs** (chỉ khi outdated/missing, chạy theo thứ tự):
-  1. **Skill sk6-project-tree-generator** → tạo/cập nhật `.agent/docs/tree.txt`
-  2. **Skill sk7-project-feature-analyzer** → đọc `tree.txt` → tạo/cập nhật `project-analysis.md`
-
-- **Bước 3: Đọc và hiểu project** — Đọc file `.agent/docs/project-analysis.md` để nắm rõ:
+- **Đọc và hiểu project** — Đọc file `.agent/docs/project-analysis.md` (nếu có) để nắm rõ:
   - Feature Map: các feature hiện có và file liên quan theo từng layer (Screen → Action → Saga → Reducer → Selector → API → Service).
   - Data Flow: luồng dữ liệu của từng feature.
   - Cross-cutting Concerns: navigation structure, shared services, shared UI components.

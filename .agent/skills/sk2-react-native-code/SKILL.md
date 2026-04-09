@@ -10,9 +10,7 @@ description: Nhận task cụ thể từ workflow hoặc user, sau đó viết/c
 Khi workflow hoặc user đưa ra task (ví dụ: "Thêm chức năng đăng nhập bằng Google", "Tạo screen Profile", "Fix bug navigation"):
 
 1. **Hiểu project context** (trước khi code):
-   - Chạy `bash .agent/scripts/check-docs-freshness.sh [PROJECT_ROOT]`
-   - Nếu OUTDATED/MISSING → chạy **sk6-project-tree-generator** rồi **sk7-project-feature-analyzer** trước.
-   - Đọc `.agent/docs/project-analysis.md` để nắm Feature Map, Data Flow, entry points.
+   - Đọc `.agent/docs/project-analysis.md` (nếu có) để nắm Feature Map, Data Flow, entry points.
    - Dựa vào Feature Map để xác định đúng files/layer cần sửa hoặc thêm mới.
 
 2. **Hiểu rõ yêu cầu task**:

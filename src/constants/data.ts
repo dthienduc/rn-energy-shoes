@@ -48,4 +48,9 @@ export const settingsItems: {
     icon: 'logout-circle-svgrepo-com',
     screenName: Routes.AUTH_STACK,
   },
+  {
+    id: 6,
+    title: translate('deleteAccount'),
+    icon: 'trash-svgrepo-com-1',
+  },
 ];
